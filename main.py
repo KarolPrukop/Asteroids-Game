@@ -10,6 +10,9 @@ def main():
 
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    fps_limit = pygame.time.Clock()
+    dt = 0
+    
 
     while True:
         log_state()
@@ -18,7 +21,10 @@ def main():
                 return
         screen.fill("black")
         pygame.display.flip()
-
+        time_pass = fps_limit.tick(60)
+        dt = time_pass/1000
+        
+        
 
 
 if __name__ == "__main__":
