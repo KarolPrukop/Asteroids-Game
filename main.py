@@ -21,12 +21,15 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
+
+        player.update(dt)
+
         screen.fill("black")
         player.draw(screen)
-
         pygame.display.flip()
-        time_pass = fps_limit.tick(60)
-        dt = time_pass/1000
+
+        
+        dt = fps_limit.tick(60)/1000
         
         
 
